@@ -143,6 +143,7 @@ function syncOnSnapshot(snap) {
     });
     if (syncPending.size) syncScheduleFlush(); else setSyncState('synced');
     if (changed.length || mode === 'cloud') { setTimeout(() => syncReload('init:' + changed.join(',')), syncPending.size ? 1500 : 0); }
+    else { try { if (typeof migrateAllLegacyTimes === 'function' && migrateAllLegacyTimes() > 0) setTimeout(() => syncReload('migrated'), 2500); } catch (e) { console.error('times:', e); } }
     return;
   }
   const changed = syncApplyRemote(docs);
