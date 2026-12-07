@@ -89,6 +89,8 @@ function setOwnTime(ds, srcType, srcIdx, start, end) {
 // shared one time. Hand each listed time to the items it applied to; entries with no item
 // become items of their own. Safe to run again.
 function migrateLegacyTimes(ds) {
+  // signed in but still catching up with the cloud: wait, or the cloud's old copy overwrites the result and the page reloads forever
+  try { if (localStorage.getItem('sp-sync-uid') && typeof syncInitialDone !== 'undefined' && !syncInitialDone) return false; } catch (e) {}
   const tevs = getTimeEvents(ds); if (!tevs.length) return false;
   const used = new Set();
   tevs.forEach(t => {
