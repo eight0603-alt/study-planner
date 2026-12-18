@@ -287,6 +287,7 @@ function bulletEventRef(ds, b) {
     if (b.ref.type === 'class') {
       const all = allEventsOn(ds), hit = all.find(x => bulletMatchesEvent(b, x.ev)) || all.find(x => x.ev.type === 'class' && x.ev.course === b.ref.course);
       if (hit) { const lb = evLabel(ds, hit.ev); if (lb) return {course: b.ref.course, type: 'class', label: lb}; }
+      else return null;   // the class this tick belonged to no longer exists, so it must not count
     }
     return b.ref;
   }
